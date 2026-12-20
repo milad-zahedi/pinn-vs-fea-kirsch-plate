@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kirsch-pinn-fea"
+version = "1.0.0"
+description = "PINN vs FEA on the Kirsch plate with a hole: forward, inverse (E, nu) and unknown-load cases"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Milad Zahedi" }]
+requires-python = ">=3.9"
+dependencies = ["numpy<2", "scipy", "matplotlib", "gmsh", "scikit-fem", "meshio", "torch", "deepxde"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,35 @@
+{
+  "A_guess_uniform": {
+    "label": "FEA, guessed uniform load (right total force)",
+    "peak_MPa": 252.87901219920553,
+    "peak_err_pct": -29.026114986309384,
+    "time_s": 0.636933376,
+    "fea_solves": 1,
+    "sensor_rms_misfit_MPa": null
+  },
+  "B_fit_uniform": {
+    "label": "FEA + fit, uniform load (1 unknown)",
+    "peak_MPa": 275.3362077215023,
+    "peak_err_pct": -22.723201989030336,
+    "time_s": 0.5991631470000001,
+    "fea_solves": 1,
+    "sensor_rms_misfit_MPa": 27.2662172769272
+  },
+  "C_fit_poly": {
+    "label": "FEA + fit, polynomial load (3 unknowns)",
+    "peak_MPa": 357.25293161952624,
+    "peak_err_pct": 0.267824795180021,
+    "time_s": 1.792407354,
+    "fea_solves": 3,
+    "sensor_rms_misfit_MPa": 8.481883950637549
+  },
+  "D_fit_strips": {
+    "label": "FEA + fit, 10 strip loads (10 unknowns)",
+    "peak_MPa": 355.1362849328859,
+    "peak_err_pct": -0.3262404743959191,
+    "time_s": 6.004756281000001,
+    "fea_solves": 10,
+    "sensor_rms_misfit_MPa": 0.7030700965276442
+  },
+  "peak_ref_MPa": 356.29867542184854
+}

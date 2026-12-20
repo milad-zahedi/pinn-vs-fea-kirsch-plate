@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# model weights and regenerable large intermediates
+*.pt
+results/ref_quadrature.npz
+results/case2/reference_quadrature.npz
+
+# quick-mode runs (see README)
+quick_run/

@@ -1,0 +1,11 @@
+{
+  "equilibrium_residual_max_MPa_per_mm": 2.9238833576528123e-08,
+  "hooke_strain_mismatch_rel": 5.324242674346891e-10,
+  "hole_traction_max_MPa": 7.105427357601002e-14,
+  "ux_on_x0_max_mm": 1.4653773699511762e-18,
+  "uy_on_y0_max_mm": 0.0,
+  "sxy_on_symmetry_max_MPa": 1.8369701987210297e-14,
+  "Kt_exact": 3.0,
+  "sxx_at_top_edge_x0_MPa": 102.24,
+  "ux_max_mm": 0.026308571428571438
+}

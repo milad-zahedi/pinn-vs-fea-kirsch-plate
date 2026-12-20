@@ -1,0 +1,10 @@
+# Versions used to produce the published results (Python 3.9.6, macOS, CPU only).
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.4
+gmsh==4.15.2
+scikit-fem==11.0.0
+meshio==5.3.5
+torch==2.2.2
+DeepXDE==1.15.1
+pytest==8.4.2

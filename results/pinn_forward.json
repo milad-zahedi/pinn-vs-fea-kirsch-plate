@@ -1,0 +1,13 @@
+{
+  "Kt": 2.922447681427002,
+  "Kt_err_pct": -2.5850772857666016,
+  "relL2_u": 0.005859503232718548,
+  "relL2_sigma": 0.005024328934903838,
+  "adam_iters": 2000,
+  "lbfgs_iters_requested": 15000,
+  "iterations_done": 11683,
+  "t_setup_s": 1.025536742,
+  "t_train_s": 2173.7242537170005,
+  "n_params": 8055,
+  "n_collocation": 5600
+}

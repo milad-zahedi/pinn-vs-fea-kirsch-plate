@@ -1,0 +1,8 @@
+method,peak_MPa,peak_err_pct,time_s,note
+Reference: FEA T6 with the true load,356.29867542184854,0.0,,"h_hole = a/32, converged (see reference.json)"
+"FEA, guessed uniform load (right total force)",252.87901219920553,-29.026114986309384,0.636933376,1 FEA solve(s)
+"FEA + fit, uniform load (1 unknown)",275.3362077215023,-22.723201989030336,0.5991631470000001,"1 FEA solve(s), sensor RMS misfit 27.27 MPa"
+"FEA + fit, polynomial load (3 unknowns)",357.25293161952624,0.267824795180021,1.792407354,"3 FEA solve(s), sensor RMS misfit 8.48 MPa"
+"FEA + fit, 10 strip loads (10 unknowns)",355.1362849328859,-0.3262404743959191,6.004756281000001,"10 FEA solve(s), sensor RMS misfit 0.70 MPa"
+"PINN (physics + 12 rosettes, no load info)",347.818922996521,-2.37995620255611,1906.4794673480005,"16750 iterations, field relL2 sigma 1.72 %"
+"Data-only network (12 rosettes, no physics)",-15.544719994068146,-104.36283406769996,9.266883867,"5000 iterations, field relL2 sigma 48.68 %"

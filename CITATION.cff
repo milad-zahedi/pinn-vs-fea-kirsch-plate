@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "PINN vs FEA on the Kirsch plate with a hole: forward, inverse and unknown-load cases"
+authors:
+  - family-names: Zahedi
+    given-names: Milad
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+keywords:
+  - physics-informed neural networks
+  - finite element method
+  - Kirsch problem
+  - stress concentration
+  - inverse problems
+  - DeepXDE
+  - scikit-fem
