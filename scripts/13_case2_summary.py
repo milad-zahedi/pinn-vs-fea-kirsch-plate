@@ -2,8 +2,8 @@
 
 Inputs: results/case2/ of scripts 10-12.
 Outputs: results/case2/summary_case2.md, results/case2/summary_case2.csv,
-         figures/case2_peak_estimates.png, figures/case2_peak_vs_time.png,
-         figures/case2_field_maps.png
+         figures/4_unknown_load/case2_peak_estimates.png, figures/4_unknown_load/case2_peak_vs_time.png,
+         figures/4_unknown_load/case2_field_maps.png
 """
 import json
 import sys
@@ -86,7 +86,7 @@ def main() -> None:
     ax.set_title("Case 2: peak stress at the hole, unknown edge load", loc="left")
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
-    fig.savefig(figs / "case2_peak_estimates.png")
+    fig.savefig(figures_dir("4_unknown_load") / "case2_peak_estimates.png")
     plt.close(fig)
 
     # ---------- figure: peak vs training time ----------
@@ -105,7 +105,7 @@ def main() -> None:
         ax.set_title("Case 2: peak estimate vs run time", loc="left")
         ax.legend(fontsize=8, loc="center left", bbox_to_anchor=(1.02, 0.5))
         fig.tight_layout()
-        fig.savefig(figs / "case2_peak_vs_time.png")
+        fig.savefig(figures_dir("4_unknown_load") / "case2_peak_vs_time.png")
         plt.close(fig)
 
     # ---------- figure: field maps + load ----------
@@ -156,7 +156,7 @@ def main() -> None:
     cb.set_ticks([-50, 0, 100, 200, 300])
     cb.set_label(r"$\sigma_{xx}$ [MPa]")
     fig.suptitle(r"Case 2: $\sigma_{xx}$ fields (squares: 12 rosettes)", x=0.02, y=0.96, ha="left", fontsize=13)
-    fig.savefig(figs / "case2_field_maps.png", bbox_inches="tight")
+    fig.savefig(figures_dir("4_unknown_load") / "case2_field_maps.png", bbox_inches="tight")
     plt.close(fig)
     print("figures written to", figs)
 

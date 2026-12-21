@@ -2,8 +2,8 @@
 
 Inputs: results of scripts 01-04b.
 Outputs: results/summary_case1.md, results/summary_forward.csv, results/summary_inverse.csv,
-         figures/forward_sxx_line.png, figures/forward_error_vs_time.png,
-         figures/inverse_E_vs_time.png
+         figures/2_forward/forward_sxx_line.png, figures/2_forward/forward_error_vs_time.png,
+         figures/3_inverse/inverse_E_vs_time.png
 """
 import json
 import sys
@@ -121,7 +121,7 @@ def main() -> None:
     ax.set_title(r"$\sigma_{xx}$ along x = 0 above the hole", loc="left")
     ax.legend()
     fig.tight_layout()
-    fig.savefig(figs / "forward_sxx_line.png")
+    fig.savefig(figures_dir("2_forward") / "forward_sxx_line.png")
     plt.close(fig)
 
     # ---------- figure: error vs wall time ----------
@@ -142,7 +142,7 @@ def main() -> None:
     axs[0].legend(loc="upper center", bbox_to_anchor=(0.45, 1.0))
     axs[0].set_title("Accuracy vs run time", loc="left")
     fig.tight_layout()
-    fig.savefig(figs / "forward_error_vs_time.png")
+    fig.savefig(figures_dir("2_forward") / "forward_error_vs_time.png")
     plt.close(fig)
 
     # ---------- figure: identified E during PINN training ----------
@@ -165,7 +165,7 @@ def main() -> None:
         ax.set_title("Inverse problem: E from 16 displacement points", loc="left")
         ax.legend(loc="center left")
         fig.tight_layout()
-        fig.savefig(figs / "inverse_E_vs_time.png")
+        fig.savefig(figures_dir("3_inverse") / "inverse_E_vs_time.png")
         plt.close(fig)
     print("figures written to", figs)
 

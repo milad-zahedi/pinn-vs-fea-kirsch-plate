@@ -26,8 +26,10 @@ def results_dir(sub: str | None = None) -> Path:
     return d
 
 
-def figures_dir() -> Path:
+def figures_dir(sub: str | None = None) -> Path:
     d = output_root() / "figures"
+    if sub:
+        d = d / sub
     d.mkdir(parents=True, exist_ok=True)
     return d
 

@@ -14,7 +14,7 @@ Three questions are studied on the same geometry, on the same CPU:
    available. Predict the peak stress at the hole with FEA (guessed or fitted load), a data-only
    neural network, and a PINN that is given no load information at all.
 
-![Problem setup](figures/problem_setup.png)
+![Unknown load: peak stress estimates](figures/4_unknown_load/case2_peak_estimates.png)
 
 ## Problem
 
@@ -98,12 +98,6 @@ FEA time = meshing + assembly + solve (best of 3, after a warm-up run). PINN tim
 only (error logging and library import excluded). Full table: `results/summary_case1.md`,
 all 18 meshes: `results/fea_convergence.csv`.
 
-![Error vs time](figures/forward_error_vs_time.png)
-
-![sigma_xx along x = 0](figures/forward_sxx_line.png)
-
-![Field maps](figures/forward_field_maps.png)
-
 ### 2. Inverse problem: E and nu from 16 displacement points
 
 | Method | Noise % | E [GPa] | E error % | nu | nu error % | Time [s] |
@@ -117,8 +111,6 @@ all 18 meshes: `results/fea_convergence.csv`.
 
 True values E = 210 GPa, nu = 0.3. The PINN also returns the full field (stress L2 error 0.31,
 0.25 and 0.52 % for 0, 1 and 5 % noise).
-
-![Inverse problem](figures/inverse_E_vs_time.png)
 
 ### 3. Unknown load, 12 rosettes
 
@@ -138,12 +130,6 @@ Note: a good peak does not mean a good load. The 3-parameter polynomial fit matc
 not the load shape (about 160 MPa at y = 0 vs 200 MPa true, and 135 MPa at y = L vs 40 MPa true;
 sensor RMS misfit 8.5 MPa). The 10-strip fit (misfit 0.7 MPa) and the PINN recover the true shape.
 
-![Case 2 peak estimates](figures/case2_peak_estimates.png)
-
-![Case 2 fields](figures/case2_field_maps.png)
-
-![Case 2 peak vs time](figures/case2_peak_vs_time.png)
-
 ### Summary of findings
 
 - With a known load, FEA is both faster and more accurate here: quadratic elements reach a
@@ -158,6 +144,32 @@ sensor RMS misfit 8.5 MPa). The 10-strip fit (misfit 0.7 MPa) and the PINN recov
   identification (a few unit-load solves and a least-squares fit) is again the most accurate
   and fastest option for the peak, provided the load can be described by a few shape functions;
   with only 3 shape functions the peak was right but the recovered load shape was not.
+
+## Figures
+
+### 1. Problem
+
+![Problem setup](figures/1_problem/problem_setup.png)
+
+### 2. Forward problem (known load)
+
+| | |
+|---|---|
+| ![Error vs time](figures/2_forward/forward_error_vs_time.png) | ![sigma_xx along x = 0](figures/2_forward/forward_sxx_line.png) |
+
+![Field maps: exact, FEA and PINN](figures/2_forward/forward_field_maps.png)
+
+### 3. Inverse problem (E and nu)
+
+![E and nu vs time](figures/3_inverse/inverse_E_vs_time.png)
+
+### 4. Unknown load (12 rosettes)
+
+| | |
+|---|---|
+| ![Peak estimates](figures/4_unknown_load/case2_peak_estimates.png) | ![Peak vs time](figures/4_unknown_load/case2_peak_vs_time.png) |
+
+![Field maps for the unknown-load case](figures/4_unknown_load/case2_field_maps.png)
 
 ## Reproduce
 
@@ -205,7 +217,7 @@ long trainings can differ slightly between machines and library versions.
 src/kirsch/      problem data, exact solution, FEA, PINN, inverse data, case-2 helpers
 scripts/         numbered entry points (outputs to results/ and figures/)
 results/         result files of the full runs (csv, json, md, small npz fields)
-figures/         figures generated from results/
+figures/         figures generated from results/, grouped by study (1_problem ... 4_unknown_load)
 tests/           pytest: exact solution, FEA convergence, inputs, PINN smoke tests
 ```
 
@@ -249,6 +261,7 @@ Model weights (`*.pt`) and two regenerable quadrature files are not committed
   pre- and post-processing facilities. International Journal for Numerical Methods in
   Engineering 79(11), 1309-1331. doi:10.1002/nme.2579
 
-## License and citation
+## Author
 
-MIT License (see `LICENSE`). If you use this work, please cite it as described in `CITATION.cff`.
+Milad Zahedi. MIT License, see [LICENSE](LICENSE). If you use this work, please cite it as described in
+[CITATION.cff](CITATION.cff).

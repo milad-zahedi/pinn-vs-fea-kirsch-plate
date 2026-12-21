@@ -3,7 +3,7 @@ and the absolute error of FEA and PINN against the exact solution.
 
 FEA: T6, h_hole = a/8 (projected nodal stresses). PINN: final network output on a regular
 121 x 121 grid (results/pinn_forward_field.npz, written by scripts/03_pinn_forward.py).
-Output: figures/forward_field_maps.png
+Output: figures/2_forward/forward_field_maps.png
 """
 import sys
 from pathlib import Path
@@ -91,7 +91,7 @@ def main() -> None:
             ax.set_ylabel("y [mm]")
     fig.suptitle(r"Quarter plate with a hole, $\sigma_{xx}$ under S = 100 MPa along x",
                  x=0.02, y=0.96, ha="left", fontsize=13)
-    fig.savefig(figs / "forward_field_maps.png", bbox_inches="tight")
+    fig.savefig(figures_dir("2_forward") / "forward_field_maps.png", bbox_inches="tight")
     plt.close(fig)
     print(f"max |error|: FEA {err_fea.max():.2f} MPa, PINN {float(err_pinn.max()):.2f} MPa")
 

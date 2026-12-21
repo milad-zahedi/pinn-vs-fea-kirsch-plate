@@ -1,6 +1,6 @@
 """Problem sketch: geometry, loads, boundary conditions and measurement points of both cases.
 
-Output: figures/problem_setup.png
+Output: figures/1_problem/problem_setup.png
 """
 import sys
 from pathlib import Path
@@ -70,7 +70,7 @@ def main() -> None:
     fig.text(0.02, 0.02, f"Quarter model, a = {A:g} mm, L = {L:g} mm, plane stress, E = 210 GPa, nu = 0.3, "
              "S = 100 MPa. Arrow length proportional to the edge traction.", fontsize=8)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(figures_dir() / "problem_setup.png")
+    fig.savefig(figures_dir("1_problem") / "problem_setup.png")
     plt.close(fig)
 
 

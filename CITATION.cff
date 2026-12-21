@@ -4,6 +4,7 @@ title: "PINN vs FEA on the Kirsch plate with a hole: forward, inverse and unknow
 authors:
   - family-names: Zahedi
     given-names: Milad
+repository-code: "https://github.com/milad-zahedi/pinn-vs-fea-kirsch-plate"
 version: 1.0.0
 date-released: 2026-12-20
 license: MIT
