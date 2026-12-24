@@ -98,6 +98,11 @@ FEA time = meshing + assembly + solve (best of 3, after a warm-up run). PINN tim
 only (error logging and library import excluded). Full table: `results/summary_case1.md`,
 all 18 meshes: `results/fea_convergence.csv`.
 
+Compression side of the hole, at (a, 0), where the exact hoop stress (= sigma_yy there) is
+-100 MPa: the finest T6 mesh gives -99.8 MPa, the PINN -86.9 MPa (13 % off). This is the largest
+stress error of the PINN in the plate, so a small field error can still hide a local weak spot.
+(Added after a reader's question.)
+
 ### 2. Inverse problem: E and nu from 16 displacement points
 
 | Method | Noise % | E [GPa] | E error % | nu | nu error % | Time [s] |
